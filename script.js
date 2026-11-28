@@ -375,37 +375,37 @@ const ALL_SECTIONS = [
 const SUBJECT_CARDS_BY_SECTION = {
   hdsf: [
     { title: 'Anatomy 🦴', links: [
-      { label: 'Theory',   badge: '196 MCQs', href: 'IBS/IBS_Pharmacology.html' },
+      { label: 'Theory',   badge: '196 MCQs', href: 'HDSF/HDSF_Anatomy.html' },
       { label: 'Practice', badge: '70 Qs', href: 'IBS/IBS_Pharmacology_Practice.html' }
     ] },
     { title: 'Physiology ⚡', links: [
-      { label: 'Theory',   badge: '204 MCQs', href: 'IBS/IBS_Pathology.html' },
+      { label: 'Theory',   badge: '204 MCQs', href: 'HDSF/HDSF_Physiology.html' },
     ] },
     { title: 'Microbiology 🦠', links: [
-      { label: 'Theory',   badge: '131 MCQs', href: 'IBS/IBS_Biochemistry.html' },
+      { label: 'Theory',   badge: '131 MCQs', href: 'HDSF/HDSF_Microbiology.html' },
       { label: 'Practice', badge: '32 Qs', href: 'IBS/IBS_Biochemistry_Practice.html' }
     ] },
-    { title: 'Molecular biology 🧬', links: [
-      { label: 'Theory',   badge: '82 MCQs', href: 'IBS/IBS_Micro-Immunity.html' },
+    { title: 'Molecular Biology 🧬', links: [
+      { label: 'Theory',   badge: '82 MCQs', href: 'HDSF/HDSF_Molecular Biology.html' },
     
     ] },
     { title: 'Cell Biology 🔬', links: [
-      { label: 'Theory',   badge: '75 MCQs', href: 'IBS/IBS_Medical Education.html' },
+      { label: 'Theory',   badge: '75 MCQs', href: 'HDSF/HDSF_Cell Biology.html' },
      
     ] },
 
      { title: 'Histology 🫁', links: [
-      { label: 'Theory',   badge: '73 MCQs', href: 'IBS/IBS_Medical Education.html' },
+      { label: 'Theory',   badge: '73 MCQs', href: 'HDSF/HDSF_Histology.html' },
      
     ] },
 
      { title: 'Genetics 🧬', links: [
-      { label: 'Theory',   badge: '54 MCQs', href: 'IBS/IBS_Medical Education.html' },
+      { label: 'Theory',   badge: '54 MCQs', href: 'HDSF/HDSF_Genetics.html' },
      
     ] },
 
      { title: 'Embryology 👶🏻', links: [
-      { label: 'Theory',   badge: '33 MCQs', href: 'IBS/IBS_Medical Education.html' },
+      { label: 'Theory',   badge: '33 MCQs', href: 'HDSF/HDSF_Embryology.html' },
      
     ] },
      
