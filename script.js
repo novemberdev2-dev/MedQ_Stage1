@@ -238,7 +238,7 @@ const ALL_SECTIONS = [
 
 { title: '2021-2025 Year Exam',     links: [
       { label: 'Final or End-Rotation _ Theory', badge: '848 MCQs',  href: 'HDSF/HDSF_Final&End-Rotation_2021-2025.html' },
-      { label: 'Final or End-Rotation _ Practice', badge: '106 MCQs',  href: 'HDSF/HDSF_ForER_Practice_2021-2025.html' },
+      { label: 'Final or End-Rotation _ Practice', badge: '106 MCQs',  href: 'HDSF_Final&End-Rotation_Practice_2021-2025.html' },
     
     
     ] },
@@ -376,17 +376,19 @@ const SUBJECT_CARDS_BY_SECTION = {
   hdsf: [
     { title: 'Anatomy 🦴', links: [
       { label: 'Theory',   badge: '196 MCQs', href: 'HDSF/HDSF_Anatomy.html' },
-      { label: 'Practice', badge: '70 Qs', href: 'IBS/IBS_Pharmacology_Practice.html' }
+      { label: 'Practice', badge: '70 Qs', href: 'HDSF/HDSF_Anatomy_Practice.html' }
     ] },
     { title: 'Physiology ⚡', links: [
       { label: 'Theory',   badge: '204 MCQs', href: 'HDSF/HDSF_Physiology.html' },
     ] },
     { title: 'Microbiology 🦠', links: [
       { label: 'Theory',   badge: '131 MCQs', href: 'HDSF/HDSF_Microbiology.html' },
-      { label: 'Practice', badge: '32 Qs', href: 'IBS/IBS_Biochemistry_Practice.html' }
+      { label: 'Practice', badge: '32 Qs', href: 'HDSF/HDSF_Microbiology_Practice.html' }
     ] },
     { title: 'Molecular Biology 🧬', links: [
       { label: 'Theory',   badge: '82 MCQs', href: 'HDSF/HDSF_Molecular Biology.html' },
+
+      { label: 'Practice', badge: '4 Qs', href: 'HDSF/HDSF_Molecular Biology_Practice.html' }
     
     ] },
     { title: 'Cell Biology 🔬', links: [
