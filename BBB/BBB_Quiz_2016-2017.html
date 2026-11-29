@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BBB_Quiz_2016-2017</title>
+    <link rel="stylesheet" href="../tools.css?v=1">
+</head>
+<body>
+
+<script>
+/* ---- Settings for THIS page only. Everything else lives in tools.js / tools.css ----
+   This page OWNS the questions of this year (all subjects together).
+   To make another year page: copy this file, change  subtitle  and  year,  and replace the questions.
+   Subject names, emoji and lecture names are read from the subject files below (they are NOT written here). */
+window.QUIZ_CONFIG = {
+    title:    "BBB 🧪",
+    subtitle: "Quiz · 2016-2017",
+    note:     "",                       // optional note shown under the heading
+
+    // The year name. Subject pages show it in their year filter, so write it exactly the way you want it shown.
+    year: "Quiz _ 2016-2017",
+
+    // ONE subject only in this year? Remove the // before the next line and write the subject name.
+    // The filter icon then disappears, and  s  is not needed in the questions (the subjects list below is ignored).
+    // subject: "Anatomy 🦴",
+
+    // Subjects shown in the filter list (order = order in the list). Write the emoji after the name.
+    // A subject used by a question but NOT written here is still added automatically (without emoji).
+
+    subject:  "Biochemistry 🧪",
+  
+
+
+    // Subject files: OPTIONAL. Only read (if they exist) for a subject's emoji and lecture names. Missing files are ignored.
+    subjectFiles: [
+    
+  "BBB_Biochemistry.html",
+  
+    ],
+
+    // Each question:  n = number (unique per subject inside THIS file) · s = subject name · l = lecture number
+    // A question that belongs to two years: copy it into both year files.
+    questions: [
+
+ { n: 1, s: "Biochemistry", l: "1", q: "One of the following is correct:", o: ["A. Beans has moderate glycemic index", "B. Orange juice has low glycemic index", "C. Hypoglycemia occurs in healthy people", "D. Type 2 diabetes mellitus leads to hyperinsulinemia"], a: "D" },
+{ n: 2, s: "Biochemistry", l: "1", q: "One of the following is correct:", o: ["A. Glucagon activates glucose synthesis in the liver from amino acids", "B. Soluble fiber stimulates gastric emptying", "C. Carbohydrate intake (50-100 gmlday) leads to ketosis", "D. Resistant starches and fibers may be digested in small intestine by bacteria"], a: "A" },
+{ n: 3, s: "Biochemistry", l: "1", q: "One of the following is correct:", o: ["A. Maltose is digested by sucrose", "B. Milk is digested by maltase", "C. Starch is digested by a-amylase", "D. Sucrose is made of two glucose units"], a: "C" },
+{ n: 4, s: "Biochemistry", l: "1", q: "One of the following is correct:", o: ["A. Oligosaccharides contain 3-10 units of disaccharides", "B. Glycosaminoglycans are oligosaccharides made of repeating units of disaccharides", "C. Glycosaminoglycans have negatively charged carboxylate or sulfate group", "D. Amylase is branched polysaccharide"], a: "C" },
+{ n: 5, s: "Biochemistry", l: "11", q: "DNA is found:", o: ["A. Throughout the cell", "B. In mitochondria only", "C. In the nucleus with small amounts in mitochondria and a chloroplasts", "D. In mitochondria and a chloroplasts only"], a: "C" },
+{ n: 6, s: "Biochemistry", l: "14", q: "_________ are composed of two acyl group and a phosphate ester on the third carbon of glycerol.", o: ["A. Phosphoglycerides", "B. Sphingolipids", "C. Glycolipids", "D. Triacylglycerols", "E. Waxes"], a: "A" },
+{ n: 7, s: "Biochemistry", l: "13", q: "The D and L-amino acid which are mirror image of each other can be called as _________.", o: ["A. Diastereomers", "B. Enantiomers", "C. Epimers", "D. Anomers", "E. Conformers"], a: "B" },
+{ n: 8, s: "Biochemistry", l: "13", q: "Uncommon amino acids that are present in collagen structure are ________ and ________.", o: ["A. Alanine and Glycine", "B. Valine and Leucine", "C. Hydroxyproline and Hydroxylysine", "D. Serine and Threonine", "E. Aspartate and Glutamate"], a: "C" },
+
+    ]
+};
+</script>
+<script src="../tools.js?v=3"></script>
+</body>
+</html>

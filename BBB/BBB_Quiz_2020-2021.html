@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BBB_Quiz_2020-2021</title>
+    <link rel="stylesheet" href="../tools.css?v=1">
+</head>
+<body>
+
+<script>
+/* ---- Settings for THIS page only. Everything else lives in tools.js / tools.css ----
+   This page OWNS the questions of this year (all subjects together).
+   To make another year page: copy this file, change  subtitle  and  year,  and replace the questions.
+   Subject names, emoji and lecture names are read from the subject files below (they are NOT written here). */
+window.QUIZ_CONFIG = {
+    title:    "BBB 🧪",
+    subtitle: "Quiz · 2020-2021",
+    note:     "",                       // optional note shown under the heading
+
+    // The year name. Subject pages show it in their year filter, so write it exactly the way you want it shown.
+    year: "Quiz _ 2020-2021",
+
+    // ONE subject only in this year? Remove the // before the next line and write the subject name.
+    // The filter icon then disappears, and  s  is not needed in the questions (the subjects list below is ignored).
+    // subject: "Anatomy 🦴",
+
+    // Subjects shown in the filter list (order = order in the list). Write the emoji after the name.
+    // A subject used by a question but NOT written here is still added automatically (without emoji).
+
+    subject:  "Biochemistry 🧪",
+  
+
+
+    // Subject files: OPTIONAL. Only read (if they exist) for a subject's emoji and lecture names. Missing files are ignored.
+    subjectFiles: [
+    
+  "BBB_Biochemistry.html",
+  
+    ],
+
+    // Each question:  n = number (unique per subject inside THIS file) · s = subject name · l = lecture number
+    // A question that belongs to two years: copy it into both year files.
+    questions: [
+
+{ n: 1, s: "Biochemistry", l: "9", q: "Pick out the disease that does NOT cause respiratory acidosis:", o: ["A. Asthma", "B. Diabetes mellitus", "C. Emphysema", "D. Lung disease", "E. Pneumonia"], a: "B" },
+
+{ n: 2, s: "Biochemistry", l: "2", q: "Pyridine is found in:", o: ["A. Benzopyrene", "B. Cimetidine", "C. Heme", "D. Metronidazole", "E. Nicotine"], a: "E" },
+{ n: 3, s: "Biochemistry", l: "4", q: "Secondary alcohols are oxidized to:", o: ["A. Aldehydes", "B. Carboxylic acids", "C. Ketones", "D. No oxidation", "E. Phenols"], a: "C" },
+{ n: 4, s: "Biochemistry", l: "4", q: "One of the following is solid alcohol:", o: ["A. Cholesterol", "B. Ethanol", "C. Methanol", "D. Phenol", "E. Propanol"], a: "A" },
+{ n: 5, s: "Biochemistry", l: "2", q: "One of the following heterocyclic aromatic compounds contain one nitrogen atom:", o: ["A. Furan", "B. Imidazole", "C. Purine", "D. Pyrimidine", "E. Pyrrole"], a: "E" },
+{ n: 6, s: "Biochemistry", l: "4", q: "Conversion of malate to oxaloacetate is:", o: ["A. Acid hydrolysis reaction", "B. Basic hydrolysis reaction", "C. Hydrolysis reaction", "D. Oxidation reaction", "E. Reduction reaction"], a: "D" },
+{ n: 7, s: "Biochemistry", l: "6", q: "Ethylene oxide is:", o: ["A. Cyclic ether", "B. Ether", "C. Heterocyclic aromatic compound", "D. Secondary amine", "E. Tertiary amide"], a: "A" },
+{ n: 8, s: "Biochemistry", l: "6", q: "Catechol is:", o: ["A. Methyl benzene", "B. Dimethyl benzene", "C. Trimethyl benzene", "D. Dihydroxyl benzene", "E. Ester compound"], a: "D" },
+{ n: 9, s: "Biochemistry", l: "2", q: "Imidazole is heterocyclic aromatic compound is:", o: ["A. Hexa with one nitrogen", "B. Hexa with one oxygen", "C. Hexa with two nitrogen", "D. Penta with one nitrogen", "E. Penta with two nitrogen"], a: "E" },
+{ n: 10, s: "Biochemistry", l: "4", q: "Pick out incorrect statement about malate:", o: ["A. Found in human body", "B. Is primary alcohol", "C. Is secondary alcohol", "D. Required malate dehydrogenase as a catalyst", "E. Required NAD as a coenzyme"], a: "B" },
+
+{ n: 11, s: "Biochemistry", l: "2", q: "Benzopyrene is a carcinogenic agent is:", o: ["A. An alcohol", "B. An amide", "C. An amine", "D. A heterocyclic compound", "E. A polycyclic aromatic compound"], a: "E" },
+{ n: 12, s: "Biochemistry", l: "2", q: "Xylene is:", o: ["A. Methyl benzene", "B. Dimethyl benzene", "C. Trimethyl benzene", "D. Dihydroxy benzene", "E. Ester compound"], a: "B" },
+{ n: 13, s: "Biochemistry", l: "2", q: "One of the following is carcinogenic polycyclic aromatic compound:", o: ["A. Ammonia", "B. Benzene", "C. Benzopyrene", "D. Pyridine", "E. Pyrimidine"], a: "C" },
+{ n: 14, s: "Biochemistry", l: "4", q: "Pick out the non-correct one about extensive ingestion of alcohol over a long period of time:", o: ["A. Cirrhosis", "B. Deterioration of the liver", "C. Diarrhea", "D. Loss of memory", "E. Strong physiological addiction"], a: "C" },
+{ n: 15, s: "Biochemistry", l: "6", q: "Catechol is:", o: ["A. 1,2-dihydroxy benzene", "B. 1,2-dimethyl benzene", "C. 1,3-dihydroxy benzene", "D. 1,3-dimethyl benzene", "E. 1,2-dihydroxy hexane"], a: "A" },
+{ n: 16, s: "Biochemistry", l: "6", q: "Hydroquinone is:", o: ["A. 1,2-dihydroxy benzene", "B. 1,3-dihydroxy benzene", "C. 1,2-dimethyl benzene", "D. 1,3-dimethyl benzene", "E. 1,4-dihydroxy benzene"], a: "E" },
+{ n: 17, s: "Biochemistry", l: "6", q: "Preparation of ethane thiol required reactants:", o: ["A. Ethanal + H₂S", "B. Ethane + H₂S", "C. Ethanol + H₂S", "D. Ethane chloride + H₂S", "E. Ethane fluoride + H₂S"], a: "D" },
+{ n: 18, s: "Biochemistry", l: "6", q: "Ethylene oxide is:", o: ["A. Cyclic alkane", "B. Cyclic alkene", "C. Cyclic ether", "D. Normal ether", "E. Heterocyclic compound"], a: "C" },
+
+{ n: 19, s: "Biochemistry", l: "9", q: "The disease that causes metabolic acidosis is:", o: ["A. Asthma", "B. Diabetes mellitus", "C. Emphysema", "D. Parkinson's disease", "E. Pneumonia"], a: "B" },
+{ n: 20, s: "Biochemistry", l: "2", q: "One of the following heterocyclic compound is part of nicotine:", o: ["A. Furan", "B. Purine", "C. Pyridine", "D. Pyrimidine", "E. Pyrrole"], a: "C" },
+{ n: 21, s: "Biochemistry", l: "4", q: "Ethylene glycol is:", o: ["A. Primary alcohol with one hydroxyl group", "B. Primary alcohol with two hydroxyl group", "C. Secondary alcohol with one hydroxyl group", "D. Secondary alcohol with two hydroxyl group", "E. Tertiary alcohol with one hydroxyl group"], a: "B" },
+{ n: 22, s: "Biochemistry", l: "6", q: "Salicylic acid is:", o: ["A. Meta hydroxyl benzoic acid", "B. Meta hydroxyl toluene", "C. Ortho hydroxyl benzoic acid", "D. Ortho hydroxyl toluene", "E. Para hydroxyl benzoic acid"], a: "C" },
+{ n: 23, s: "Biochemistry", l: "2", q: "Pyrrole is heterocyclic aromatic compound is:", o: ["A. Hexacyclic contain one nitrogen", "B. Hexacyclic contain one oxygen", "C. Hexacyclic contain two nitrogen", "D. Pentacyclic contain one nitrogen", "E. Pentacyclic contain one oxygen"], a: "D" },
+{ n: 24, s: "Biochemistry", l: "4", q: "Glycerol is an alcohol with:", o: ["A. One hydroxyl group", "B. Two hydroxyl groups both primary alcohols", "C. Three hydroxyl groups, all primary alcohols", "D. Three hydroxyl groups, one primary and two secondary alcohols", "E. Three hydroxyl groups, two primary and one secondary alcohol"], a: "E" },
+{ n: 25, s: "Biochemistry", l: "2", q: "M-Xylene is:", o: ["A. 1,2-dihydroxy benzene", "B. 1,3-dihydroxy benzene", "C. 1,2-dimethyl benzene", "D. 1,3-dimethyl benzene", "E. 1,2-dihydroxy benzaldehyde"], a: "D" },
+{ n: 26, s: "Biochemistry", l: "7", q: "One of the following is incorrect about aldol condensation:", o: ["A. Increase the number of carbon atoms", "B. Increase the number of functional groups", "C. Occur in living system catalyzed by aldolase", "D. Required strong acid as a catalyst", "E. Required strong base as a catalyst"], a: "D" },
+
+    ]
+};
+</script>
+<script src="../tools.js?v=3"></script>
+</body>
+</html>
