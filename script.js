@@ -375,39 +375,39 @@ const ALL_SECTIONS = [
 const SUBJECT_CARDS_BY_SECTION = {
   hdsf: [
     { title: 'Anatomy 🦴', links: [
-      { label: 'Theory',   badge: '196 MCQs', href: 'HDSF/HDSF_Anatomy.html' },
+      { label: 'Theory',   badge: '224 MCQs', href: 'HDSF/HDSF_Anatomy.html' },
       { label: 'Practice', badge: '70 Qs', href: 'HDSF/HDSF_Anatomy_Practice.html' }
     ] },
     { title: 'Physiology ⚡', links: [
-      { label: 'Theory',   badge: '204 MCQs', href: 'HDSF/HDSF_Physiology.html' },
+      { label: 'Theory',   badge: '231 MCQs', href: 'HDSF/HDSF_Physiology.html' },
     ] },
     { title: 'Microbiology 🦠', links: [
-      { label: 'Theory',   badge: '131 MCQs', href: 'HDSF/HDSF_Microbiology.html' },
+      { label: 'Theory',   badge: '162 MCQs', href: 'HDSF/HDSF_Microbiology.html' },
       { label: 'Practice', badge: '32 Qs', href: 'HDSF/HDSF_Microbiology_Practice.html' }
     ] },
     { title: 'Molecular Biology 🧬', links: [
-      { label: 'Theory',   badge: '82 MCQs', href: 'HDSF/HDSF_Molecular Biology.html' },
+      { label: 'Theory',   badge: '106 MCQs', href: 'HDSF/HDSF_Molecular Biology.html' },
 
       { label: 'Practice', badge: '4 Qs', href: 'HDSF/HDSF_Molecular Biology_Practice.html' }
     
     ] },
     { title: 'Cell Biology 🔬', links: [
-      { label: 'Theory',   badge: '75 MCQs', href: 'HDSF/HDSF_Cell Biology.html' },
+      { label: 'Theory',   badge: '89 MCQs', href: 'HDSF/HDSF_Cell Biology.html' },
      
     ] },
 
      { title: 'Histology 🫁', links: [
-      { label: 'Theory',   badge: '73 MCQs', href: 'HDSF/HDSF_Histology.html' },
+      { label: 'Theory',   badge: '83 MCQs', href: 'HDSF/HDSF_Histology.html' },
      
     ] },
 
      { title: 'Genetics 🧬', links: [
-      { label: 'Theory',   badge: '54 MCQs', href: 'HDSF/HDSF_Genetics.html' },
+      { label: 'Theory',   badge: '74 MCQs', href: 'HDSF/HDSF_Genetics.html' },
      
     ] },
 
      { title: 'Embryology 👶🏻', links: [
-      { label: 'Theory',   badge: '33 MCQs', href: 'HDSF/HDSF_Embryology.html' },
+      { label: 'Theory',   badge: '39 MCQs', href: 'HDSF/HDSF_Embryology.html' },
      
     ] },
      
