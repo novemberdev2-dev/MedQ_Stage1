@@ -237,19 +237,19 @@ const ALL_SECTIONS = [
 
 
 { title: '2021-2025 Year Exam',     links: [
-      { label: 'Final or End-Rotation _ Theory', badge: '848 MCQs',  href: 'HDSF/HDSF_Final&End-Rotation_2021-2025.html' },
-      { label: 'Final or End-Rotation _ Practice', badge: '106 MCQs',  href: 'HDSF/HDSF_Final&End-Rotation_Practice_2021-2025.htm' },
+      { label: 'Final & End-Rotation _ Theory', badge: '848 MCQs',  href: 'HDSF/HDSF_Final&End-Rotation_2021-2025.html' },
+      { label: 'Final & End-Rotation _ Practice', badge: '106 MCQs',  href: 'HDSF/HDSF_Final&End-Rotation_Practice_2021-2025.html' },
     
     
     ] },
     { title: '2025-2026 Year Exam',     links: [
 
-      { label: 'End-Rotation 1 _ Theory', badge: '20 MCQs',  href: 'MSD/MSD_End-Block_2025-2026.html' },
-      { label: 'End-Rotation 2 _ Theory', badge: '20 MCQs',  href: 'MSD/MSD_End-Block_2025-2026.html' },
-      { label: 'Final', badge: '112 MCQs',  href: 'MSD/MSD_Final_2025-2026.html' },
-      { label: 'End-Rotation 1 _ Practice', badge: '10 Qs',  href: 'MSD/MSD_End-Block_2025-2026.html' },
-      { label: 'End-Rotation 2 _ Practice', badge: '10 Qs',  href: 'MSD/MSD_End-Block_2025-2026.html' },
-      { label: 'Final _ Practice', badge: '20 Qs',  href: 'MSD/MSD_End-Block_2025-2026.html' },
+      { label: 'End-Rotation 1 _ Theory', badge: '20 MCQs',  href: 'HDSF/HDSF_End-Rotation1_2025-2026.html' },
+      { label: 'End-Rotation 2 _ Theory', badge: '20 MCQs',  href: 'HDSF/HDSF_End-Rotation2_2025-2026.html' },
+      { label: 'Final', badge: '120 MCQs',  href: 'HDSF/HDSF_Final_2025-2026.html' },
+      { label: 'End-Rotation 1 _ Practice', badge: '10 Qs',  href: 'HDSF/HDSF_End-Rotation1_Practice_2025-2026.html' },
+      { label: 'End-Rotation 2 _ Practice', badge: '10 Qs',  href: 'HDSF/HDSF_End-Rotation2_Practice_2025-2026.html' },
+      { label: 'Final _ Practice', badge: '20 Qs',  href: 'HDSF/HDSF_Final_Practice_2025-2026.html' },
 
       
     
