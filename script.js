@@ -238,7 +238,7 @@ const ALL_SECTIONS = [
 
 { title: '2021-2025 Year Exam',     links: [
       { label: 'Final or End-Rotation _ Theory', badge: '848 MCQs',  href: 'HDSF/HDSF_Final&End-Rotation_2021-2025.html' },
-      { label: 'Final or End-Rotation _ Practice', badge: '106 MCQs',  href: 'HDSF_Final&End-Rotation_Practice_2021-2025.html' },
+      { label: 'Final or End-Rotation _ Practice', badge: '106 MCQs',  href: 'HDSF/HDSF_Final&End-Rotation_Practice_2021-2025.htm' },
     
     
     ] },
