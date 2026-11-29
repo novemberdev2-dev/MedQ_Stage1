@@ -376,14 +376,14 @@ const SUBJECT_CARDS_BY_SECTION = {
   hdsf: [
     { title: 'Anatomy 🦴', links: [
       { label: 'Theory',   badge: '224 MCQs', href: 'HDSF/HDSF_Anatomy.html' },
-      { label: 'Practice', badge: '70 Qs', href: 'HDSF/HDSF_Anatomy_Practice.html' }
+      { label: 'Practice', badge: '93 Qs', href: 'HDSF/HDSF_Anatomy_Practice.html' }
     ] },
     { title: 'Physiology ⚡', links: [
       { label: 'Theory',   badge: '231 MCQs', href: 'HDSF/HDSF_Physiology.html' },
     ] },
     { title: 'Microbiology 🦠', links: [
       { label: 'Theory',   badge: '162 MCQs', href: 'HDSF/HDSF_Microbiology.html' },
-      { label: 'Practice', badge: '32 Qs', href: 'HDSF/HDSF_Microbiology_Practice.html' }
+      { label: 'Practice', badge: '49 Qs', href: 'HDSF/HDSF_Microbiology_Practice.html' }
     ] },
     { title: 'Molecular Biology 🧬', links: [
       { label: 'Theory',   badge: '106 MCQs', href: 'HDSF/HDSF_Molecular Biology.html' },
