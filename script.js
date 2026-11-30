@@ -416,19 +416,19 @@ const SUBJECT_CARDS_BY_SECTION = {
 bbb: [
 
   { title: 'Biochemistry 🧪', links: [
-      { label: 'Theory',   badge: '602 MCQs', href: 'BBB/BBB_Biochemistry.html' },
+      { label: 'Theory',   badge: '689 MCQs', href: 'BBB/BBB_Biochemistry.html' },
       { label: 'Practice', badge: '44 Qs', href: 'BBB/BBB_Biochemistry_Practice.html' }
     ] },
 
   { title: 'Biophysics ⚛️', links: [
-      { label: 'Theory',   badge: '265 MCQs', href: 'BBB/BBB_Biophysics.html' },
+      { label: 'Theory',   badge: '307 MCQs', href: 'BBB/BBB_Biophysics.html' },
       { label: 'Practice', badge: '35 Qs', href: 'BBB/BBB_Biophysics_Practice.html' }
     ] },
 
     
 
    { title: 'Basic Emergency Care 🚑', links: [
-      { label: 'Theory',   badge: '116 MCQs', href: 'BBB/BBB_BEC.html' },
+      { label: 'Theory',   badge: '139 MCQs', href: 'BBB/BBB_BEC.html' },
       { label: 'Practice', badge: '22 Qs', href: 'BBB/BBB_BEC_Practice.html' }
     ] },
 
