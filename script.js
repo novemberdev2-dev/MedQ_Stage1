@@ -268,6 +268,7 @@ const ALL_SECTIONS = [
      
       { title: 'Unknown-Year Exam',     links: [
       { label: 'Final & End-Rotation', badge: '15 MCQs',  href: 'BBB/BBB_Final & End-Rotation_Unknown-Year.html' },
+        { label: 'Final & End-Rotation', badge: '33 Qs', href: 'BBB/BBB_Final & End-Rotation_Practice_Unknown-Year.html' },
     
     ] },
 
@@ -294,15 +295,22 @@ const ALL_SECTIONS = [
         
      ]},
           { title: '2020-2021 Year Exam',   links: [
-        { label: 'Final & End-Block', badge: '84 MCQs', href: 'BBB/BBB_Final & End-Rotation_2020-2021.html' },
-
+        { label: 'Final & End-Rotation', badge: '84 MCQs', href: 'BBB/BBB_Final & End-Rotation_2020-2021.html' },
+        { label: 'Final & End-Rotation', badge: '4 Qs', href: 'BBB/BBB_Final & End-Rotation_Practice_2020-2021.html' },
             
         { label: 'Quiz', badge: '23 MCQs', href: 'BBB/BBB_Quiz_2019-2020.html' },
+        
+     ]},
+          { title: '2020-2021 Year Exam - Second Trial',   links: [
+        { label: 'Final & End-Rotation', badge: '5 Qs', href: 'BBB/BBB_Final & End-Rotation_Practice_2020-2021_2nd-Trial.html' },
+            
+      
         
      ]},
       
           { title: '2021-2022 Year Exam',   links: [
         { label: 'Final & End-Block', badge: '157 MCQs', href: 'BBB/BBB_Final & End-Rotation_2021-2022.html' },
+        { label: 'Final & End-Rotation', badge: '15 Qs', href: 'BBB/BBB_Final & End-Rotation_Practice_2021-2022.html' },
        
         
      ]},
@@ -313,12 +321,14 @@ const ALL_SECTIONS = [
  { title: '2021-2022 Year Exam - Second Trial',     links: [
       
         { label: 'Final & End-Block', badge: '50 MCQs', href: 'BBB/BBB_Final & End-Rotation_2021-2022_2nd-Trial.html' },
+        { label: 'Final & End-Rotation', badge: '2 Qs', href: 'BBB/BBB_Final & End-Rotation_Practice_2021-2022_2nd-Trial.html' },
 
 
       ] },
 
        { title: '2022-2023 Year Exam',     links: [
         { label: 'Final & End-Block', badge: '128 MCQs', href: 'BBB/BBB_Final & End-Rotation_2022-2023.html' },
+        { label: 'Final & End-Rotation', badge: '9 Qs', href: 'BBB/BBB_Final & End-Rotation_Practice_2022-2023.html' },
        
 
       ] },
@@ -326,12 +336,14 @@ const ALL_SECTIONS = [
 
      { title: '2023-2024 Year Exam',     links: [
         { label: 'Final & End-Block', badge: '129 MCQs', href: 'BBB/BBB_Final & End-Rotation_2023-2024.html' },
+        { label: 'Final & End-Rotation', badge: '10 Qs', href: 'BBB/BBB_Final & End-Rotation_Practice_2023-2024.html' },
      
     
     ] },
      { title: '2024-2025 Year Exam',     links: [
      
         { label: 'Final & End-Block', badge: '140 MCQs', href: 'BBB/BBB_Final & End-Rotation_2024-2025.html' },
+        { label: 'Final & End-Rotation', badge: '23 Qs', href: 'BBB/BBB_Final & End-Rotation_Practice_2024-2025.html' },
     
     ] },
 
