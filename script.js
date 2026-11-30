@@ -267,7 +267,7 @@ const ALL_SECTIONS = [
     cards: [
      
       { title: 'Unknown Year Exam',     links: [
-      { label: 'Final', badge: '107 MCQs',  href: 'MSD/MSD_Final_Unknown-Year.html' },
+      { label: 'Final', badge: '107 MCQs',  href: 'BBB/BBB_Final & End-Rotation_Unknown-Year.html' },
     
     ] },
 
@@ -284,25 +284,25 @@ const ALL_SECTIONS = [
      ]},
      
           { title: '2017-2018 Year Exam',   links: [
-        { label: 'Final & End-Block', badge: '75 MCQs', href: 'BBB/BBB_Final & End-Rotation_2017-2018.html' },
+        { label: 'Final & End-Block', badge: '113 MCQs', href: 'BBB/BBB_Final & End-Rotation_2017-2018.html' },
         
      ]},
 
       
           { title: '2019-2020 Year Exam',   links: [
-        { label: 'Quiz', badge: '8 MCQs', href: 'BBB/BBB_Quiz_2019-2020.html' },
+        { label: 'Quiz', badge: '23 MCQs', href: 'BBB/BBB_Quiz_2019-2020.html' },
         
      ]},
           { title: '2020-2021 Year Exam',   links: [
-        { label: 'Final & End-Block', badge: '75 MCQs', href: 'BBB/BBB_Final & End-Rotation_2020-2021.html' },
+        { label: 'Final & End-Block', badge: '84 MCQs', href: 'BBB/BBB_Final & End-Rotation_2020-2021.html' },
 
             
-        { label: 'Quiz', badge: '8 MCQs', href: 'BBB/BBB_Quiz_2019-2020.html' },
+        { label: 'Quiz', badge: '23 MCQs', href: 'BBB/BBB_Quiz_2019-2020.html' },
         
      ]},
       
           { title: '2021-2022 Year Exam',   links: [
-        { label: 'Final & End-Block', badge: '75 MCQs', href: 'BBB/BBB_Final & End-Rotation_2021-2022.html' },
+        { label: 'Final & End-Block', badge: '104 MCQs', href: 'BBB/BBB_Final & End-Rotation_2021-2022.html' },
        
         
      ]},
@@ -312,26 +312,26 @@ const ALL_SECTIONS = [
 
  { title: '2021-2022 Year Exam - Second Trial',     links: [
       
-        { label: 'Final & End-Block', badge: '75 MCQs', href: 'BBB/BBB_Final & End-Rotation_2021-2022_2nd-Trial.html' },
+        { label: 'Final & End-Block', badge: '54 MCQs', href: 'BBB/BBB_Final & End-Rotation_2021-2022_2nd-Trial.html' },
 
 
       ] },
 
        { title: '2022-2023 Year Exam',     links: [
-        { label: 'Final & End-Block', badge: '75 MCQs', href: 'BBB/BBB_Final & End-Rotation_2022-2023.html' },
+        { label: 'Final & End-Block', badge: '128 MCQs', href: 'BBB/BBB_Final & End-Rotation_2022-2023.html' },
        
 
       ] },
 
 
      { title: '2023-2024 Year Exam',     links: [
-        { label: 'Final & End-Block', badge: '75 MCQs', href: 'BBB/BBB_Final & End-Rotation_2023-2024.html' },
+        { label: 'Final & End-Block', badge: '129 MCQs', href: 'BBB/BBB_Final & End-Rotation_2023-2024.html' },
      
     
     ] },
      { title: '2024-2025 Year Exam',     links: [
      
-        { label: 'Final & End-Block', badge: '75 MCQs', href: 'BBB/BBB_Final & End-Rotation_2024-2025.html' },
+        { label: 'Final & End-Block', badge: '140 MCQs', href: 'BBB/BBB_Final & End-Rotation_2024-2025.html' },
     
     ] },
 
