@@ -266,8 +266,8 @@ const ALL_SECTIONS = [
     key: 'bbb',
     cards: [
      
-      { title: 'Unknown Year Exam',     links: [
-      { label: 'Final', badge: '107 MCQs',  href: 'BBB/BBB_Final & End-Rotation_Unknown-Year.html' },
+      { title: 'Unknown-Year Exam',     links: [
+      { label: 'Final & End-Rotation', badge: '15 MCQs',  href: 'BBB/BBB_Final & End-Rotation_Unknown-Year.html' },
     
     ] },
 
