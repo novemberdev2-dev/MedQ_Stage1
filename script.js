@@ -420,7 +420,7 @@ bbb: [
       { label: 'Practice', badge: '44 Qs', href: 'BBB/BBB_Biochemistry_Practice.html' }
     ] },
 
-  { title: 'Biophysics ', links: [
+  { title: 'Biophysics ⚛️', links: [
       { label: 'Theory',   badge: '265 MCQs', href: 'BBB/BBB_Biophysics.html' },
       { label: 'Practice', badge: '35 Qs', href: 'BBB/BBB_Biophysics_Practice.html' }
     ] },
