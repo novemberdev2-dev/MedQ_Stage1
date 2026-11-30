@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BBB_Quiz_2023-2024</title>
+    <link rel="stylesheet" href="../tools.css?v=1">
+</head>
+<body>
+
+<script>
+/* ---- Settings for THIS page only. Everything else lives in tools.js / tools.css ----
+   This page OWNS the questions of this year (all subjects together).
+   To make another year page: copy this file, change  subtitle  and  year,  and replace the questions.
+   Subject names, emoji and lecture names are read from the subject files below (they are NOT written here). */
+window.QUIZ_CONFIG = {
+    title:    "BBB 🧪",
+    subtitle: "Quiz · 2023-2024",
+    note:     "",                       // optional note shown under the heading
+
+    // The year name. Subject pages show it in their year filter, so write it exactly the way you want it shown.
+    year: "Quiz _ 2023-2024",
+
+    // ONE subject only in this year? Remove the // before the next line and write the subject name.
+    // The filter icon then disappears, and  s  is not needed in the questions (the subjects list below is ignored).
+    // subject: "Anatomy 🦴",
+
+    // Subjects shown in the filter list (order = order in the list). Write the emoji after the name.
+    // A subject used by a question but NOT written here is still added automatically (without emoji).
+
+    subject:  "Biochemistry 🧪",
+  
+
+
+    // Subject files: OPTIONAL. Only read (if they exist) for a subject's emoji and lecture names. Missing files are ignored.
+    subjectFiles: [
+    
+  "BBB_Biochemistry.html",
+  
+    ],
+
+    // Each question:  n = number (unique per subject inside THIS file) · s = subject name · l = lecture number
+    // A question that belongs to two years: copy it into both year files.
+    questions: [
+
+ 
+{ n: 1, s: "Biochemistry", l: "13" , q: "Semi-essential amino acid that produced in the body but not in sufficient quantities:", o: ["A. Alanine", "B. Leucine", "C. Arginine", "D. Lysine", "E. Glycine"], a: "C" },
+{ n: 2, s: "Biochemistry", l: "13" , q: "Nonpolar, essential amino acid containing (-S-) group:", o: ["A. Cysteine", "B. Valine", "C. Methionine", "D. Serine", "E. Leucine"], a: "C" },
+{ n: 3, s: "Biochemistry", l: "13" , q: "An example of Mg containing proteins:", o: ["A. Proteases and Lipases", "B. Dehydrogenases and Oxidases", "C. Kinases and Phosphatases", "D. Ligases and Isomerases", "E. Transferases only"], a: "C" },
+{ n: 4, s: "Biochemistry", l: "13" , q: "Polar, uncharged, essential amino acid containing (-OH):", o: ["A. Serine", "B. Glycine", "C. Threonine", "D. Valine", "E. Phenylalanine"], a: "C" },
+{ n: 5, s: "Biochemistry", l: "13" , q: "Non proteinic amino acids:", o: ["A. Glycine", "B. Alanine", "C. β-Alanine", "D. Leucine", "E. Lysine"], a: "C" },
+{ n: 6, s: "Biochemistry", l: "13" , q: "An example of a derived protein:", o: ["A. Hemoglobin from myoglobin", "B. Insulin from proinsulin", "C. Fibrin from fibrinogen", "D. Albumin from globulin", "E. Keratin from elastin"], a: "C" },
+
+    ]
+};
+</script>
+<script src="../tools.js?v=3"></script>
+</body>
+</html>
