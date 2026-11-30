@@ -168,6 +168,14 @@ const FILTER_TYPE_MAP = {
 // Pending selection while dropdown is open
 let _pendingFilter = null;
 
+// Saved block choice; "Show All" whenever nothing valid is saved
+function getSavedFilter() {
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem('medq_filter_v2')); } catch (e) {}
+  const valid = Array.isArray(saved) ? saved.filter(k => k === 'all' || FILTER_TYPE_MAP[k]) : [];
+  return valid.length && !valid.includes('all') ? valid : ['all'];
+}
+
 function toggleFilterDropdown() {
   const dropdown = document.getElementById('filter-dropdown');
   const btn = document.getElementById('filter-btn');
@@ -180,8 +188,7 @@ function toggleFilterDropdown() {
     document.getElementById('settings-btn').classList.remove('dropdown-open');
     closeModeDropdown();
     // Initialise pending from saved
-    const saved = JSON.parse(localStorage.getItem('medq_filter_v2') || 'null') || ['all'];
-    _pendingFilter = saved.slice();
+    _pendingFilter = getSavedFilter();
     renderFilterPills();
     dropdown.classList.add('open');
     btn.classList.add('dropdown-open');
@@ -699,8 +706,7 @@ window.onload = function () {
   restoreProfile();
   renderModeOptions();
 
-  const savedFilter = JSON.parse(localStorage.getItem('medq_filter_v2') || 'null') || ['all'];
-  applyFilter(savedFilter, false);
+  applyFilter(getSavedFilter(), false);
 };
 
 // ===== WARM-UP: pre-load the data of the linked pages in the background =====
