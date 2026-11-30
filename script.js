@@ -352,9 +352,9 @@ const ALL_SECTIONS = [
       { label: 'End-Rotation 1 _ Theory', badge: '20 MCQs',  href: 'BBB/BBB_End-Rotation1_2025-2026.html' },
       { label: 'End-Rotation 2 _ Theory', badge: '20 MCQs',  href: 'BBB/BBB_End-Rotation2_2025-2026.html' },
       { label: 'Final', badge: '112 MCQs',  href: 'BBB/BBB_Final_2025-2026.html' },
-      { label: 'End-Rotation 1 _ Practice', badge: '10 Qs',  href: 'MSD/MSD_End-Block_2025-2026.html' },
-      { label: 'End-Rotation 2 _ Practice', badge: '10 Qs',  href: 'MSD/MSD_End-Block_2025-2026.html' },
-      { label: 'Final _ Practice', badge: '20 Qs',  href: 'MSD/MSD_End-Block_2025-2026.html' },
+      { label: 'End-Rotation 1 _ Practice', badge: '10 Qs',  href: 'BBB/BBB_End-Rotation1_Practice_2025-2026.html' },
+      { label: 'End-Rotation 2 _ Practice', badge: '10 Qs',  href: 'BBB/BBB_End-Rotation2_Practice_2025-2026.html' },
+      { label: 'Final _ Practice', badge: '20 Qs',  href: 'BBB/BBB_Final_Practice_2025-2026.html' },
 
       
     
