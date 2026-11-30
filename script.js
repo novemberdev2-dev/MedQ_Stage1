@@ -302,7 +302,7 @@ const ALL_SECTIONS = [
      ]},
       
           { title: '2021-2022 Year Exam',   links: [
-        { label: 'Final & End-Block', badge: '104 MCQs', href: 'BBB/BBB_Final & End-Rotation_2021-2022.html' },
+        { label: 'Final & End-Block', badge: '157 MCQs', href: 'BBB/BBB_Final & End-Rotation_2021-2022.html' },
        
         
      ]},
