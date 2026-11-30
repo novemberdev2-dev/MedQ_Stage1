@@ -417,19 +417,19 @@ bbb: [
 
   { title: 'Biochemistry 🧪', links: [
       { label: 'Theory',   badge: '689 MCQs', href: 'BBB/BBB_Biochemistry.html' },
-      { label: 'Practice', badge: '44 Qs', href: 'BBB/BBB_Biochemistry_Practice.html' }
+      { label: 'Practice', badge: '62 Qs', href: 'BBB/BBB_Biochemistry_Practice.html' }
     ] },
 
   { title: 'Biophysics ⚛️', links: [
       { label: 'Theory',   badge: '307 MCQs', href: 'BBB/BBB_Biophysics.html' },
-      { label: 'Practice', badge: '35 Qs', href: 'BBB/BBB_Biophysics_Practice.html' }
+      { label: 'Practice', badge: '50 Qs', href: 'BBB/BBB_Biophysics_Practice.html' }
     ] },
 
     
 
    { title: 'Basic Emergency Care 🚑', links: [
       { label: 'Theory',   badge: '139 MCQs', href: 'BBB/BBB_BEC.html' },
-      { label: 'Practice', badge: '22 Qs', href: 'BBB/BBB_BEC_Practice.html' }
+      { label: 'Practice', badge: '29 Qs', href: 'BBB/BBB_BEC_Practice.html' }
     ] },
 
   
