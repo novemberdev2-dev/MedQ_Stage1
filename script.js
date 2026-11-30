@@ -312,7 +312,7 @@ const ALL_SECTIONS = [
 
  { title: '2021-2022 Year Exam - Second Trial',     links: [
       
-        { label: 'Final & End-Block', badge: '54 MCQs', href: 'BBB/BBB_Final & End-Rotation_2021-2022_2nd-Trial.html' },
+        { label: 'Final & End-Block', badge: '50 MCQs', href: 'BBB/BBB_Final & End-Rotation_2021-2022_2nd-Trial.html' },
 
 
       ] },
