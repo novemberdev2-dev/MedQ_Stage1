@@ -11,7 +11,16 @@ document.addEventListener('keydown', function (e) {
   }
 });
 
-// ----- APP FEEL: block refreshing (keyboard + pull-to-refresh) -----
+// ----- HOME PAGE: no zooming (pinch, double-tap, ctrl + wheel / keys) -----
+['gesturestart', 'gesturechange', 'gestureend'].forEach(function (type) {
+  document.addEventListener(type, function (e) { e.preventDefault(); });
+});
+document.addEventListener('wheel', function (e) { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
+document.addEventListener('keydown', function (e) {
+  if ((e.ctrlKey || e.metaKey) && (e.key === '+' || e.key === '-' || e.key === '=' || e.key === '0')) e.preventDefault();
+});
+
+// ----- APP FEEL: block refreshing (pull-to-refresh is blocked in style.css) -----
 document.addEventListener('keydown', function (e) {
   const key = e.key ? e.key.toLowerCase() : '';
   const ctrlOrCmd = e.ctrlKey || e.metaKey;
@@ -21,19 +30,6 @@ document.addEventListener('keydown', function (e) {
     return false;
   }
 }, true);
-
-(function blockPullToRefresh() {
-  let startY = 0;
-  document.addEventListener('touchstart', function (e) {
-    if (e.touches.length === 1) startY = e.touches[0].clientY;
-  }, { passive: true });
-  document.addEventListener('touchmove', function (e) {
-    if (e.touches.length !== 1) return;
-    const dy = e.touches[0].clientY - startY;
-    const atTop = (window.pageYOffset || document.documentElement.scrollTop || 0) <= 0;
-    if (atTop && dy > 0 && e.cancelable) e.preventDefault();   // pulling down at the very top = refresh gesture
-  }, { passive: false });
-})();
 
 // ----- PROTECTION: catch printing triggered via the browser's Print menu -----
 window.addEventListener('beforeprint', function () {
@@ -114,6 +110,11 @@ document.addEventListener('DOMContentLoaded', function () {
     reader.readAsDataURL(file);
     this.value = '';
   });
+
+  // tapping the Name row selects the old name, so typing replaces it; Enter saves
+  const nameInput = document.getElementById('pm-name-input');
+  nameInput.addEventListener('focus', function () { setTimeout(function () { nameInput.select(); }, 0); });
+  nameInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') saveProfile(); });
 });
 
 function restoreProfile() {
@@ -128,112 +129,225 @@ function toggleSettingsDropdown() {
   const dropdown = document.getElementById('settings-dropdown');
   const btn = document.getElementById('settings-btn');
   if (dropdown.classList.contains('open')) {
+    closeSetRows();
     dropdown.classList.remove('open');
     btn.classList.remove('dropdown-open');
   } else {
-    document.getElementById('filter-dropdown').classList.remove('open');
-    document.getElementById('filter-btn').classList.remove('dropdown-open');
-    closeModeDropdown();
+    closeSetRows();
+    renderSettings();
+    closeFilterDropdown();
     dropdown.classList.add('open');
     btn.classList.add('dropdown-open');
   }
 }
 
 function closeSettingsDropdown() {
-  document.getElementById('settings-dropdown').classList.remove('open');
+  const dropdown = document.getElementById('settings-dropdown');
+  if (dropdown.classList.contains('open')) closeSetMenu();
+  dropdown.classList.remove('open');
   document.getElementById('settings-btn').classList.remove('dropdown-open');
 }
 
-function updateSettingsThemeUI(isLight) {
-  document.getElementById('settings-icon-moon').style.display = isLight ? 'none' : '';
-  document.getElementById('settings-icon-sun').style.display  = isLight ? '' : 'none';
-  document.getElementById('settings-theme-label').textContent = isLight ? 'Light Mode' : 'Dark Mode';
-  document.getElementById('settings-theme-sub').textContent   = isLight ? 'Switch to dark' : 'Switch to light';
+// ----- settings values. The quiz pages read the same keys (see tools.js) -----
+const PREF_DEFAULTS = { theme: 'dark', draw_input: 'pencil', pen_color: 'red', pen_size: '30', eraser_size: '40', eraser_object: 'off', tools_side: 'left' };
+const PEN_COLORS = { red: '#d50000', black: '#000000', white: '#ffffff', blue: '#1e6fe0', green: '#1f9d45', yellow: '#f5c400' };
+
+function getPref(key) {
+  try { return localStorage.getItem('medq_' + key) || PREF_DEFAULTS[key]; } catch (e) { return PREF_DEFAULTS[key]; }
 }
 
-function toggleThemeFromSettings() {
-  const isLight = document.body.classList.toggle('light-mode');
-  localStorage.setItem('medq_theme', isLight ? 'light' : 'dark');
-  updateSettingsThemeUI(isLight);
+// shows the saved values in the Settings box
+function renderSettings() {
+  const cap = v => v.charAt(0).toUpperCase() + v.slice(1);
+  Object.keys(PREF_DEFAULTS).forEach(key => {
+    const value = getPref(key);
+    const isSize = key.endsWith('_size');
+    const label = document.getElementById('set-val-' + key);
+    if (label) label.textContent = isSize ? value + '%' : cap(value);
+    const range = document.getElementById('set-range-' + key);
+    if (range) {
+      range.value = value;
+      range.style.setProperty('--p', (range.value - range.min) / (range.max - range.min));   // blue part of the track
+    }
+    document.querySelectorAll('.set-opt[data-key="' + key + '"]').forEach(o => o.classList.toggle('selected', o.dataset.val === value));
+  });
+  const sw = document.getElementById('set-switch-eraser_object');
+  if (sw) sw.setAttribute('aria-checked', getPref('eraser_object') === 'on' ? 'true' : 'false');
+  const dot = document.getElementById('set-color-dot');
+  if (dot) dot.style.background = PEN_COLORS[getPref('pen_color')];
+}
+
+// opens one row (its choices or slider) and closes the others
+function toggleSetRow(key) {
+  document.querySelectorAll('.set-row[data-row]').forEach(row => {
+    row.classList.toggle('open', row.dataset.row === key && !row.classList.contains('open'));
+  });
+}
+
+function closeSetRows() {
+  closeSetMenu();
+  document.querySelectorAll('.set-row.open').forEach(row => row.classList.remove('open'));
+}
+
+// the small list that opens beside Mode / Color / Side
+function closeSetMenu() {
+  document.querySelectorAll('.set-menu.open').forEach(menu => menu.classList.remove('open'));
+  document.querySelectorAll('.set-head.list-open').forEach(head => head.classList.remove('list-open'));
+}
+
+function toggleSetMenu(key, btn) {
+  const menu = document.getElementById('set-menu-' + key);
+  const wasOpen = menu.classList.contains('open');
+  closeSetRows();
+  if (wasOpen) return;
+  const r = btn.getBoundingClientRect();
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  const w = menu.offsetWidth, h = menu.offsetHeight;
+  const below = r.bottom - 4;
+  const up = below + h > vh - 8 && r.top + 4 - h >= 8;
+  menu.style.left = Math.max(8, Math.min(r.right - w - 8, vw - w - 8)) + 'px';
+  menu.style.top = (up ? r.top + 4 - h : Math.max(8, Math.min(below, vh - h - 8))) + 'px';
+  menu.style.transformOrigin = up ? '85% 100%' : '85% 0';
+  menu.classList.add('open');
+  btn.classList.add('list-open');
+}
+
+document.addEventListener('click', function (e) {
+  if (e.target.closest && !e.target.closest('.set-menu, [data-menu]')) closeSetMenu();
+});
+document.addEventListener('scroll', function (e) {
+  if (!(e.target.closest && e.target.closest('.set-menu'))) closeSetMenu();
+}, true);
+window.addEventListener('resize', closeSetMenu);
+
+function toggleEraseObject() {
+  choosePref('eraser_object', getPref('eraser_object') === 'on' ? 'off' : 'on');
+}
+
+// ----- size sliders -----
+// only touches the number and the blue part, so it keeps up with the finger
+function setSize(key, value) {
+  const range = document.getElementById('set-range-' + key);
+  range.value = value;
+  range.style.setProperty('--p', (range.value - range.min) / (range.max - range.min));
+  document.getElementById('set-val-' + key).textContent = range.value + '%';
+  try { localStorage.setItem('medq_' + key, range.value); } catch (e) {}
+}
+
+// the handle jumps to the finger and follows it, wherever on the slider the drag starts
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('.set-range').forEach(range => {
+    const key = range.id.replace('set-range-', '');
+    let pointer = null;
+    function follow(e) {
+      const r = range.getBoundingClientRect();
+      const thumb = parseFloat(getComputedStyle(range).getPropertyValue('--thumb')) || 0;
+      const scale = r.width / range.offsetWidth || 1;         // the box may still be growing open
+      const p = (e.clientX - r.left - thumb * scale / 2) / (r.width - thumb * scale);
+      const min = Number(range.min), max = Number(range.max);
+      setSize(key, Math.round(min + Math.max(0, Math.min(1, p)) * (max - min)));
+    }
+    range.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      e.preventDefault();
+      pointer = e.pointerId;
+      try { range.setPointerCapture(pointer); } catch (err) {}
+      follow(e);
+    });
+    range.addEventListener('pointermove', e => { if (e.pointerId === pointer) follow(e); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(type =>
+      range.addEventListener(type, () => { pointer = null; }));
+    // stop the browser's own (slower) touch dragging from fighting with this
+    range.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
+  });
+});
+
+function choosePref(key, value) {
+  try { localStorage.setItem('medq_' + key, value); } catch (e) {}
+  if (key === 'theme') document.body.classList.toggle('light-mode', value === 'light');
+  renderSettings();
+  if (!key.endsWith('_size')) closeSetRows();   // the slider stays open while dragging
 }
 
 // ===== FILTER DROPDOWN =====
 // Maps pill id suffix -> section type substring for matching
-const FILTER_TYPE_MAP = {
-  hdsf: 'Human development, structure and function',
-  bbb: 'Biochemistry, biophysics, and basic emergency care',
- 
-};
+// ===== FILTER BOX: Block (one or more) + Separated by (Year / Subject) =====
+// Same box as Settings. Every choice is applied and saved straight away.
+const BLOCK_LABELS = { hdsf: 'HDSF 🦴', bbb: 'BBB 🧪' };
 
-// Pending selection while dropdown is open
-let _pendingFilter = null;
+function getSavedBlocks() {
+  try {
+    const v = JSON.parse(localStorage.getItem('medq_filter_v2') || 'null');
+    if (Array.isArray(v) && v.length && (v.includes('all') || v.every(k => BLOCK_LABELS[k]))) return v;
+  } catch (e) {}
+  return ['all'];
+}
 
-// Saved block choice; "Show All" whenever nothing valid is saved
-function getSavedFilter() {
-  let saved = null;
-  try { saved = JSON.parse(localStorage.getItem('medq_filter_v2')); } catch (e) {}
-  const valid = Array.isArray(saved) ? saved.filter(k => k === 'all' || FILTER_TYPE_MAP[k]) : [];
-  return valid.length && !valid.includes('all') ? valid : ['all'];
+// shows the saved choices: ticks in the lists, and the text on the right of each row
+function renderFilterUI() {
+  const blocks = getSavedBlocks();
+  const isAll = blocks.includes('all');
+  document.querySelectorAll('#set-menu-f_block .set-opt').forEach(o =>
+    o.classList.toggle('selected', isAll ? o.dataset.val === 'all' : blocks.includes(o.dataset.val)));
+  // All -> "All" · one block -> its name · two or more -> just how many
+  document.getElementById('fval-block').textContent = isAll ? 'All' : (blocks.length === 1 ? BLOCK_LABELS[blocks[0]] : String(blocks.length));
+  const mode = getViewMode();
+  document.getElementById('fval-view').textContent = mode === 'subject' ? 'Subject' : 'Year';
+  document.querySelectorAll('#set-menu-f_view .set-opt').forEach(o => o.classList.toggle('selected', o.dataset.val === mode));
+}
+
+let _filterApplyTimer = 0;
+function toggleBlock(key) {
+  let list = getSavedBlocks();
+  if (key === 'all') {
+    list = ['all'];
+  } else {
+    list = list.filter(k => k !== 'all');
+    if (list.includes(key)) list = list.filter(k => k !== key); else list.push(key);
+    if (list.length === 0 || list.length === Object.keys(BLOCK_LABELS).length) list = ['all'];   // nothing or everything ticked = All
+  }
+  try { localStorage.setItem('medq_filter_v2', JSON.stringify(list)); } catch (e) {}
+  renderFilterUI();                       // the list stays open so more blocks can be ticked
+  clearTimeout(_filterApplyTimer);
+  _filterApplyTimer = setTimeout(() => applyFilter(list, false), 150);   // rebuild once, after the last tap
+}
+
+function chooseViewMode(mode) {
+  setViewMode(mode);
+  renderFilterUI();
+  renderAllSectionCards();
+  closeSetMenu();
+}
+
+function positionFilterPanel() {
+  const panel = document.getElementById('filter-panel');
+  const r = panel.parentElement.getBoundingClientRect();           // the filter icon
+  const vw = document.documentElement.clientWidth, w = panel.offsetWidth;
+  const left = Math.max(8, Math.min(r.right - w, vw - w - 8));      // under the icon, but never off the screen
+  panel.style.right = (r.right - left - w) + 'px';
+  panel.style.transformOrigin = (r.left + r.width / 2 - left) + 'px -29px';   // springs out of the icon
 }
 
 function toggleFilterDropdown() {
-  const dropdown = document.getElementById('filter-dropdown');
-  const btn = document.getElementById('filter-btn');
-  if (dropdown.classList.contains('open')) {
-    dropdown.classList.remove('open');
-    btn.classList.remove('dropdown-open');
-    _pendingFilter = null;
-  } else {
-    document.getElementById('settings-dropdown').classList.remove('open');
-    document.getElementById('settings-btn').classList.remove('dropdown-open');
-    closeModeDropdown();
-    // Initialise pending from saved
-    _pendingFilter = getSavedFilter();
-    renderFilterPills();
-    dropdown.classList.add('open');
-    btn.classList.add('dropdown-open');
-  }
+  const panel = document.getElementById('filter-panel');
+  if (panel.classList.contains('open')) { closeFilterDropdown(); return; }
+  closeSettingsDropdown();
+  closeSetRows();
+  renderFilterUI();
+  positionFilterPanel();
+  panel.classList.add('open');
+  document.getElementById('filter-btn').classList.add('dropdown-open');
 }
 
-function renderFilterPills() {
-  const allPill = document.getElementById('fpill-all');
-  ['all','hdsf','bbb'].forEach(key => {
-    const el = document.getElementById('fpill-' + key);
-    if (!el) return;
-    el.classList.toggle('selected', _pendingFilter.includes(key));
-  });
-}
-
-function toggleFilterPill(key) {
-  if (key === 'all') {
-    _pendingFilter = ['all'];
-  } else {
-    // Remove 'all' if it's there
-    _pendingFilter = _pendingFilter.filter(k => k !== 'all');
-    if (_pendingFilter.includes(key)) {
-      _pendingFilter = _pendingFilter.filter(k => k !== key);
-      if (_pendingFilter.length === 0) _pendingFilter = ['all'];
-    } else {
-      _pendingFilter.push(key);
-    }
-  }
-  renderFilterPills();
-}
-
-function saveFilter() {
-  if (!_pendingFilter || _pendingFilter.length === 0) _pendingFilter = ['all'];
-  localStorage.setItem('medq_filter_v2', JSON.stringify(_pendingFilter));
-  document.getElementById('filter-dropdown').classList.remove('open');
+function closeFilterDropdown() {
+  const panel = document.getElementById('filter-panel');
+  if (panel.classList.contains('open')) closeSetMenu();
+  panel.classList.remove('open');
   document.getElementById('filter-btn').classList.remove('dropdown-open');
-  applyFilter(_pendingFilter, true);
-  _pendingFilter = null;
 }
-
-function cancelFilter() {
-  document.getElementById('filter-dropdown').classList.remove('open');
-  document.getElementById('filter-btn').classList.remove('dropdown-open');
-  _pendingFilter = null;
-}
+window.addEventListener('resize', function () {
+  if (document.getElementById('filter-panel').classList.contains('open')) positionFilterPanel();
+});
 
 // ===== SUBJECT DATA =====
 const ALL_SECTIONS = [
@@ -443,52 +557,13 @@ bbb: [
   ]
 };
 
-// ===== VIEW MODE (global: By Year / By Subject, set from the header) =====
+// ===== VIEW MODE (By Year / By Subject, chosen in the Filter box: "Separated by") =====
 function getViewMode() {
   return localStorage.getItem('medq_view_mode') === 'subject' ? 'subject' : 'year';
 }
 
 function setViewMode(mode) {
   localStorage.setItem('medq_view_mode', mode);
-}
-
-function renderModeOptions() {
-  const mode = getViewMode();
-  const y = document.getElementById('mode-opt-year');
-  const sj = document.getElementById('mode-opt-subject');
-  if (y)  y.classList.toggle('selected', mode === 'year');
-  if (sj) sj.classList.toggle('selected', mode === 'subject');
-}
-
-function toggleModeDropdown() {
-  const dropdown = document.getElementById('mode-dropdown');
-  const btn = document.getElementById('mode-btn');
-  if (dropdown.classList.contains('open')) {
-    closeModeDropdown();
-    return;
-  }
-  // close the other header dropdowns
-  closeSettingsDropdown();
-  document.getElementById('filter-dropdown').classList.remove('open');
-  document.getElementById('filter-btn').classList.remove('dropdown-open');
-  _pendingFilter = null;
-  renderModeOptions();
-  dropdown.classList.add('open');
-  btn.classList.add('dropdown-open');
-}
-
-function closeModeDropdown() {
-  const dropdown = document.getElementById('mode-dropdown');
-  const btn = document.getElementById('mode-btn');
-  if (dropdown) dropdown.classList.remove('open');
-  if (btn) btn.classList.remove('dropdown-open');
-}
-
-function selectViewMode(mode) {
-  setViewMode(mode);
-  renderModeOptions();
-  renderAllSectionCards();
-  closeModeDropdown();
 }
 
 // "Not yet" block shown in the middle of a section that has no subject split yet
@@ -526,6 +601,74 @@ function fillSectionGrid(grid, section, noAnim) {
 const PIN_SVG = `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M17.1218 1.87023C15.7573 0.505682 13.4779 0.76575 12.4558 2.40261L9.61062 6.95916C9.61033 6.95965 9.60913 6.96167 9.6038 6.96549C9.59728 6.97016 9.58336 6.97822 9.56001 6.9848C9.50899 6.99916 9.44234 6.99805 9.38281 6.97599C8.41173 6.61599 6.74483 6.22052 5.01389 6.87251C4.08132 7.22378 3.61596 8.03222 3.56525 8.85243C3.51687 9.63502 3.83293 10.4395 4.41425 11.0208L7.94975 14.5563L1.26973 21.2363C0.879206 21.6269 0.879206 22.26 1.26973 22.6506C1.66025 23.0411 2.29342 23.0411 2.68394 22.6506L9.36397 15.9705L12.8995 19.5061C13.4808 20.0874 14.2853 20.4035 15.0679 20.3551C15.8881 20.3044 16.6966 19.839 17.0478 18.9065C17.6998 17.1755 17.3043 15.5086 16.9444 14.5375C16.9223 14.478 16.9212 14.4114 16.9355 14.3603C16.9421 14.337 16.9502 14.3231 16.9549 14.3165C16.9587 14.3112 16.9606 14.31 16.9611 14.3098L21.5177 11.4645C23.1546 10.4424 23.4147 8.16307 22.0501 6.79853L17.1218 1.87023ZM14.1523 3.46191C14.493 2.91629 15.2528 2.8296 15.7076 3.28445L20.6359 8.21274C21.0907 8.66759 21.0041 9.42737 20.4584 9.76806L15.9019 12.6133C14.9572 13.2032 14.7469 14.3637 15.0691 15.2327C15.3549 16.0037 15.5829 17.1217 15.1762 18.2015C15.1484 18.2752 15.1175 18.3018 15.0985 18.3149C15.0743 18.3316 15.0266 18.3538 14.9445 18.3589C14.767 18.3699 14.5135 18.2916 14.3137 18.0919L5.82846 9.6066C5.62872 9.40686 5.55046 9.15333 5.56144 8.97583C5.56651 8.8937 5.58877 8.84605 5.60548 8.82181C5.61855 8.80285 5.64516 8.7719 5.71886 8.74414C6.79869 8.33741 7.91661 8.56545 8.68762 8.85128C9.55668 9.17345 10.7171 8.96318 11.3071 8.01845L14.1523 3.46191Z" fill="currentColor"></path></svg>`;
 const UNPIN_SVG = `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17.1218 1.87023C15.7573 0.505682 13.4779 0.76575 12.4558 2.40261L9.75191 6.73289L11.1969 8.17793C11.2355 8.1273 11.2723 8.07415 11.3071 8.01845L14.1523 3.46191C14.493 2.91629 15.2528 2.8296 15.7076 3.28445L20.6359 8.21274C21.0907 8.66759 21.0041 9.42737 20.4584 9.76806L15.9019 12.6133C15.8462 12.6481 15.793 12.6848 15.7424 12.7234L17.1874 14.1684L21.5177 11.4645C23.1546 10.4424 23.4147 8.16307 22.0501 6.79852L17.1218 1.87023Z" fill="currentColor"></path><path d="M3.56525 8.85242C3.6015 8.26612 3.84962 7.68582 4.32883 7.27422L5.77735 8.72274C5.75784 8.72967 5.73835 8.7368 5.71886 8.74414C5.64516 8.7719 5.61855 8.80285 5.60548 8.82181C5.58877 8.84604 5.56651 8.8937 5.56144 8.97583C5.55046 9.15333 5.62872 9.40686 5.82846 9.6066L14.3137 18.0919C14.5135 18.2916 14.767 18.3699 14.9445 18.3589C15.0266 18.3538 15.0743 18.3316 15.0985 18.3149C15.1175 18.3018 15.1484 18.2752 15.1762 18.2015C15.1835 18.182 15.1907 18.1625 15.1976 18.143L16.6461 19.5915C16.2345 20.0707 15.6542 20.3188 15.0679 20.3551C14.2853 20.4035 13.4808 20.0874 12.8995 19.5061L9.36397 15.9705L2.68394 22.6506C2.29342 23.0411 1.66025 23.0411 1.26973 22.6506C0.879206 22.26 0.879206 21.6269 1.26973 21.2363L7.94975 14.5563L4.41425 11.0208C3.83293 10.4395 3.51687 9.63502 3.56525 8.85242Z" fill="currentColor"></path><path d="M2.00789 2.00786C1.61736 2.39838 1.61736 3.03155 2.00789 3.42207L20.5862 22.0004C20.9767 22.3909 21.6099 22.3909 22.0004 22.0004C22.391 21.6099 22.391 20.9767 22.0004 20.5862L3.4221 2.00786C3.03158 1.61733 2.39841 1.61733 2.00789 2.00786Z" fill="currentColor"></path></svg>`;
 const PINNED_CARDS_KEY = 'medq_pinned_cards';
+const DOTS_SVG = `<svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle></svg>`;
+const DONE_SVG = `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M21.2287 6.60355C21.6193 6.99407 21.6193 7.62723 21.2287 8.01776L10.2559 18.9906C9.86788 19.3786 9.23962 19.3814 8.84811 18.9969L2.66257 12.9218C2.26855 12.5349 2.26284 11.9017 2.64983 11.5077L3.35054 10.7942C3.73753 10.4002 4.37067 10.3945 4.7647 10.7815L9.53613 15.4677L19.1074 5.89644C19.4979 5.50592 20.1311 5.50591 20.5216 5.89644L21.2287 6.60355Z" fill="currentColor"></path></svg>`;
+const UNDONE_SVG = `<svg fill="currentColor" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M114,100l49-49a9.9,9.9,0,0,0-14-14L100,86,51,37A9.9,9.9,0,0,0,37,51l49,49L37,149a9.9,9.9,0,0,0,14,14l49-49,49,49a9.9,9.9,0,0,0,14-14Z"></path></svg>`;
+const DONE_CARDS_KEY = 'medq_done_cards';
+
+function getDoneCards() {
+  try { return JSON.parse(localStorage.getItem(DONE_CARDS_KEY) || '[]') || []; } catch (e) { return []; }
+}
+function toggleDoneCard(key) {
+  const list = getDoneCards();
+  const i = list.indexOf(key);
+  if (i > -1) list.splice(i, 1); else list.push(key);
+  try { localStorage.setItem(DONE_CARDS_KEY, JSON.stringify(list)); } catch (e) {}
+}
+
+// ----- three-dot menu of a card (Pin / Mark as done), same as the lists in tools.js -----
+function closeCardMenu() {
+  const m = document.getElementById('item-menu');
+  if (m) {
+    m.id = '';
+    m.classList.remove('open');
+    setTimeout(() => m.remove(), 180);
+  }
+  document.querySelectorAll('.menu-open').forEach(b => b.classList.remove('menu-open'));
+}
+function openCardMenu(btn, pinKey, onToggle, ev) {
+  if (ev) { ev.stopPropagation(); ev.preventDefault(); }
+  const had = btn.classList.contains('menu-open');
+  closeCardMenu();
+  if (had) return;
+  const isP = getPinnedCards().includes(pinKey);
+  const isD = getDoneCards().includes(pinKey);
+  const menu = document.createElement('div');
+  menu.id = 'item-menu';
+  menu.className = 'item-menu';
+  menu.innerHTML =
+    `<button type="button" class="item-menu-opt" data-act="pin">${isP ? UNPIN_SVG : PIN_SVG}<span>${isP ? 'Unpin' : 'Pin'}</span></button>` +
+    `<button type="button" class="item-menu-opt" data-act="done">${isD ? UNDONE_SVG : DONE_SVG}<span>${isD ? 'Undone' : 'Done'}</span></button>`;
+  menu.addEventListener('click', function (e) {
+    e.stopPropagation();
+    const opt = e.target.closest('.item-menu-opt');
+    if (!opt) return;
+    closeCardMenu();
+    if (opt.dataset.act === 'pin') togglePinnedCard(pinKey); else toggleDoneCard(pinKey);
+    if (onToggle) onToggle();
+  });
+  document.body.appendChild(menu);
+  btn.classList.add('menu-open');
+  const r = btn.getBoundingClientRect();
+  const mw = menu.offsetWidth, mh = menu.offsetHeight;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  const left = Math.min(Math.max(8, r.left - 6), vw - mw - 8);
+  let top = r.bottom + 2;
+  if (top + mh > vh - 8) top = Math.max(8, r.top - mh - 2);
+  menu.style.left = left + 'px';
+  menu.style.top = top + 'px';
+  const flipped = top < r.top;
+  menu.style.transformOrigin = (r.left + r.width / 2 - left) + 'px ' + (flipped ? 'calc(100% + 10px)' : '-10px');
+  void menu.offsetWidth;
+  menu.classList.add('open');
+}
+document.addEventListener('click', function (e) {
+  if (!e.target.closest || !e.target.closest('#item-menu')) closeCardMenu();
+});
+window.addEventListener('resize', closeCardMenu);
+document.addEventListener('scroll', function (e) {
+  if (document.getElementById('item-menu') && !(e.target.closest && e.target.closest('.item-menu'))) closeCardMenu();
+}, true);
 
 function getPinnedCards() {
   try { return JSON.parse(localStorage.getItem(PINNED_CARDS_KEY) || '[]') || []; } catch (e) { return []; }
@@ -556,6 +699,25 @@ function buildCard(card, index, opts) {
   cardEl.className = 'subject-card' + (opts.noAnim ? '' : ' card-pop');
   if (!opts.noAnim) cardEl.style.animationDelay = Math.min((index || 0) * 55, 440) + 'ms';
   cardEl.innerHTML = `<div class="card-header"><h1>${card.title}</h1></div>`;
+  const isPinned = !!opts.pinKey && getPinnedCards().includes(opts.pinKey);
+  const isDone   = !!opts.pinKey && getDoneCards().includes(opts.pinKey);
+  if (opts.pinKey) {
+    const titleEl = cardEl.querySelector('h1');
+    titleEl.classList.add('card-title-btn');
+    titleEl.title = 'Pin / Done';
+    titleEl.setAttribute('role', 'button');
+    titleEl.tabIndex = 0;
+    titleEl.onclick = function (e) { openCardMenu(titleEl, opts.pinKey, opts.onToggle, e); };
+    titleEl.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') openCardMenu(titleEl, opts.pinKey, opts.onToggle, e); };
+  }
+  if (isPinned || isDone) {
+    cardEl.classList.add('has-badges');
+    const badges = document.createElement('span');
+    badges.className = 'item-badges card-badges';
+    badges.innerHTML = (isDone ? `<span class="item-badge item-badge-done">${DONE_SVG}</span>` : '') +
+                       (isPinned ? `<span class="item-badge item-badge-pin">${PIN_SVG}</span>` : '');
+    cardEl.appendChild(badges);
+  }
   const linksContainer = document.createElement('div');
   linksContainer.className = 'links-container';
   card.links.forEach(link => {
@@ -569,22 +731,6 @@ function buildCard(card, index, opts) {
   });
   cardEl.appendChild(linksContainer);
 
-  if (opts.pinKey) {
-    const isP = getPinnedCards().includes(opts.pinKey);
-    const pin = document.createElement('button');
-    pin.type = 'button';
-    pin.className = 'card-pin-btn';
-    pin.dataset.pinned = String(isP);
-    pin.title = isP ? 'Unpin card' : 'Pin card';
-    pin.setAttribute('aria-label', pin.title);
-    pin.innerHTML = isP ? UNPIN_SVG : PIN_SVG;
-    pin.onclick = function (e) {
-      e.stopPropagation();
-      togglePinnedCard(opts.pinKey);
-      if (opts.onToggle) opts.onToggle();
-    };
-    cardEl.appendChild(pin);
-  }
   return cardEl;
 }
 
@@ -670,8 +816,6 @@ function buildFilterView(activeKeys) {
     sections = ALL_SECTIONS;
   } else {
     sections = ALL_SECTIONS.filter(s => activeKeys.includes(s.key));
-    // safety net: a stale/unknown saved filter must never leave the page empty
-    if (!sections.length) sections = ALL_SECTIONS;
   }
   sections.forEach(section => container.appendChild(buildSection(section)));
 }
@@ -686,13 +830,8 @@ function applyFilter(activeKeys, animate) {
 document.addEventListener('click', function (e) {
   const settingsWrapper = document.querySelector('.settings-dropdown-wrapper');
   if (settingsWrapper && !settingsWrapper.contains(e.target)) closeSettingsDropdown();
-  const modeWrapper = document.querySelector('.mode-dropdown-wrapper');
-  if (modeWrapper && !modeWrapper.contains(e.target)) closeModeDropdown();
   const filterWrapper = document.querySelector('.filter-dropdown-wrapper');
-  if (filterWrapper && !filterWrapper.contains(e.target)) {
-    document.getElementById('filter-dropdown').classList.remove('open');
-    document.getElementById('filter-btn').classList.remove('dropdown-open');
-  }
+  if (filterWrapper && !filterWrapper.contains(e.target)) closeFilterDropdown();
 });
 
 // ===== INIT =====
@@ -700,13 +839,13 @@ window.onload = function () {
   document.documentElement.classList.remove('light-mode-pre');
 
   const savedTheme = localStorage.getItem('medq_theme');
-  if (savedTheme === 'light') { document.body.classList.add('light-mode'); updateSettingsThemeUI(true); }
-  else { updateSettingsThemeUI(false); }
+  if (savedTheme === 'light') document.body.classList.add('light-mode');
+  renderSettings();
 
   restoreProfile();
-  renderModeOptions();
+  renderFilterUI();
 
-  applyFilter(getSavedFilter(), false);
+  applyFilter(getSavedBlocks(), false);
 };
 
 // ===== WARM-UP: pre-load the data of the linked pages in the background =====
@@ -751,9 +890,9 @@ window.onload = function () {
             });
           })
           .catch(function () {})
-          .then(next);
+          .then(function () { setTimeout(next, 250); });
       }
-      next(); next();
+      next();
     } catch (e) {}
   }
   function schedule() {
